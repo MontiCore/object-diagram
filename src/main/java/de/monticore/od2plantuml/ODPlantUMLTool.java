@@ -139,18 +139,13 @@ public class ODPlantUMLTool {
    * @return the parsed {@link ASTODArtifact}, or {@link java.util.Optional#empty()} on failure
    */
   private Optional<ASTODArtifact> parse(String model) {
-    try {
-      OD4ReportParser parser = OD4ReportMill.parser();
-      Optional<ASTODArtifact> optAst = parser.parse(model);
-      
-      if (!parser.hasErrors() && optAst.isPresent()) {
-        return optAst;
-      }
-      Log.error(PARSE_ERROR_MODEL);
+    OD4ReportParser parser = OD4ReportMill.parser();
+    Optional<ASTODArtifact> optAst = parser.parse(model);
+    
+    if (!parser.hasErrors() && optAst.isPresent()) {
+      return optAst;
     }
-    catch (IOException e) {
-      Log.error(String.format(PARSE_ERROR_IO, model), e);
-    }
+    Log.error(PARSE_ERROR_MODEL);
     return Optional.empty();
   }
   

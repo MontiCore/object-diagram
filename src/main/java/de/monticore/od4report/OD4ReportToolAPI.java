@@ -12,7 +12,6 @@ import de.monticore.odbasis._symboltable.ODBasisSymbolTableCompleter;
 import de.se_rwth.commons.logging.Log;
 import org.antlr.v4.runtime.RecognitionException;
 
-import java.io.IOException;
 import java.util.Optional;
 
 public class OD4ReportToolAPI {
@@ -33,7 +32,7 @@ public class OD4ReportToolAPI {
       }
       Log.error("0x0D013: Model could not be parsed.");
     }
-    catch (RecognitionException | IOException e) {
+    catch (RecognitionException e) {
       Log.error("0x0D014: Failed to parse " + model, e);
     }
     return null;

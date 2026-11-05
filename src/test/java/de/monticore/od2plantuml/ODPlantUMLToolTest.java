@@ -138,8 +138,8 @@ public class ODPlantUMLToolTest extends ODTestBasis {
     List<String> out = ODPlantUMLTestUtil.runToolInSeparateProcess(args);
     
     assertEquals(1, out.size());
-    assertEquals(getAsError(ODPlantUMLTool.PARSE_ERROR_IO, "nonexistent/does_not_exist.od"),
-        out.getFirst());
+    assertTrue(out.getFirst().matches(".*0xA0114x\\d{5} IOException occurred for file "
+        + "nonexistent/does_not_exist.od"), out.getFirst());
   }
   
   protected String getAsError(String base, String... data) {
