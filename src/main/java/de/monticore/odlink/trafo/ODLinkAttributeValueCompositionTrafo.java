@@ -4,7 +4,7 @@
 
 package de.monticore.odlink.trafo;
 
-import de.monticore.expressions.expressionsbasis._ast.ASTNameExpression;
+import de.monticore.expressions.commonexpressions._ast.ASTQualifiedNameExpression;
 import de.monticore.odbasis._ast.*;
 import de.monticore.odbasis._visitor.ODBasisVisitor2;
 import de.monticore.odlink.ODLinkMill;
@@ -51,10 +51,11 @@ public class ODLinkAttributeValueCompositionTrafo implements ODBasisVisitor2, OD
             compositionsToCreate.add(link);
           }
           case ASTODSimpleAttributeValue simpleAttributeValue -> {
-            if (simpleAttributeValue.getExpression() instanceof ASTNameExpression nameExpression
+            if (simpleAttributeValue.getExpression() instanceof ASTQualifiedNameExpression nameExpression
+                && nameExpression.getMCQualifiedName().sizeParts() == 1
                 && !isAnonymousParent(node, value)) {
               // TODO JRa: Use Typecheck3 to check the reference of the NameExpression. Do not transform, if its an ENUM value!
-              ASTODLink link = createAssociation(node.getName(), nameExpression.getName(), attribute.getName());
+              ASTODLink link = createAssociation(node.getName(), nameExpression.getMCQualifiedName().getQName(), attribute.getName());
               attributesToRemove.add(attribute);
               compositionsToCreate.add(link);
             }

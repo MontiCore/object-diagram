@@ -1,6 +1,7 @@
 package de.monticore.od2plantuml.prettyprinter;
 
 import de.monticore.dateliterals._prettyprint.DateLiteralsPrettyPrinter;
+import de.monticore.expressions.commonexpressions._ast.ASTQualifiedNameExpression;
 import de.monticore.expressions.commonexpressions._prettyprint.CommonExpressionsPrettyPrinter;
 import de.monticore.expressions.expressionsbasis._prettyprint.ExpressionsBasisPrettyPrinter;
 import de.monticore.literals.mccommonliterals._prettyprint.MCCommonLiteralsPrettyPrinter;
@@ -34,7 +35,13 @@ public class PlantUMLODFullPrettyPrinter {
         new PlantUMLODAttributePrettyPrinter(printer);
     traverser.setODAttributeHandler(odAttributePrettyPrinter);
     CommonExpressionsPrettyPrinter commonExpressionsPrettyPrinter =
-        new CommonExpressionsPrettyPrinter(printer, false);
+        new CommonExpressionsPrettyPrinter(printer, false) {
+          // no MCBasicTypes printer is added, as object types are printed separately
+          @Override
+          public void handle(ASTQualifiedNameExpression node) {
+            getPrinter().print(node.getMCQualifiedName().getQName());
+          }
+        };
     traverser.add4CommonExpressions(commonExpressionsPrettyPrinter);
     traverser.setCommonExpressionsHandler(commonExpressionsPrettyPrinter);
     DateLiteralsPrettyPrinter dateLiteralsPrettyPrinter =

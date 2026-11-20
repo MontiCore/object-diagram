@@ -14,6 +14,7 @@ import de.monticore.types3.SymTypeRelations;
 import de.monticore.types3.Type4Ast;
 import de.monticore.types3.generics.context.InferenceContext4Ast;
 import de.monticore.types3.util.*;
+import de.monticore.types3.util.PostTypeCheckNodeReplacer;
 import de.monticore.visitor.ITraverser;
 import de.se_rwth.commons.logging.Log;
 
@@ -30,6 +31,7 @@ public class ODLinkTypeCheck3 extends MapBasedTypeCheck3 {
     OOWithinTypeBasicSymbolsResolver.init();
     OOWithinScopeBasicSymbolsResolver.init();
     TypeContextCalculator.init();
+    PostTypeCheckNodeReplacer.init();
     TypeVisitorOperatorCalculator.init();
     TypeVisitorLifting.init();
   }

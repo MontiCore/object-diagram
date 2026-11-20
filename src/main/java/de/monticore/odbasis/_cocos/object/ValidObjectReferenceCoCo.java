@@ -1,7 +1,7 @@
 /* (c) https://github.com/MontiCore/monticore */
 package de.monticore.odbasis._cocos.object;
 
-import de.monticore.expressions.expressionsbasis._ast.ASTNameExpression;
+import de.monticore.expressions.commonexpressions._ast.ASTQualifiedNameExpression;
 import de.monticore.odbasis._ast.ASTODAttribute;
 import de.monticore.odbasis._ast.ASTODObject;
 import de.monticore.odbasis._ast.ASTODSimpleAttributeValue;
@@ -16,7 +16,7 @@ import java.util.Optional;
  * Checks that every object attribute reference used inside an {@link ASTODObject} resolves to a
  * variable that is available in the enclosing scope of that object.
  * <p>
- * The CoCo inspects simple attribute values whose expression is a name expression. If such a name
+ * The CoCo inspects simple attribute values whose expression is a simple name. If such a name
  * cannot be resolved to a {@link VariableSymbol}, the attribute reference is considered invalid
  * and an error is reported at the start position of the object.
  */
@@ -31,19 +31,20 @@ public class ValidObjectReferenceCoCo implements ODBasisASTODObjectCoCo {
       if (astodAttribute.isPresentODValue()) {
         ASTODValue astodValue = astodAttribute.getODValue();
         if (astodValue instanceof ASTODSimpleAttributeValue simpleAttributeValue
-            && simpleAttributeValue.getExpression() instanceof ASTNameExpression astNameExpression
-            && !this.checkReference(astNameExpression, node)) {
-          Log.error(String.format(ERROR_UNRESOLVED_OBJECT_REFERENCE, astNameExpression.getName()),
+            && simpleAttributeValue.getExpression() instanceof ASTQualifiedNameExpression nameExpression
+            && nameExpression.getMCQualifiedName().sizeParts() == 1
+            && !this.checkReference(nameExpression.getMCQualifiedName().getQName(), node)) {
+          Log.error(String.format(ERROR_UNRESOLVED_OBJECT_REFERENCE, nameExpression.getMCQualifiedName().getQName()),
               node.get_SourcePositionStart());
         }
       }
     }
   }
 
-  private boolean checkReference(ASTNameExpression astNameExpression, ASTODObject node) {
+  private boolean checkReference(String name, ASTODObject node) {
     Optional<VariableSymbol> symbol = Optional.empty();
     if (node.getEnclosingScope() != null) {
-      symbol = node.getEnclosingScope().resolveVariable(astNameExpression.getName());
+      symbol = node.getEnclosingScope().resolveVariable(name);
     }
     return symbol.isPresent();
   }
