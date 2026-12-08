@@ -13,7 +13,9 @@ public class CompositionPrinter {
     String res = "example.Mill." + type.printType().toLowerCase() + "Builder()";
     
     IOD4DevelopmentGlobalScope gs = OD4DevelopmentMill.globalScope();
-    
+
+    // todo (NJ?): unexplained odd distinction, perhaps special case of testing specialities? (randomdly found in MC weekly)
+    // -> perhaps add comment
     if (!gs.getSubScopes().isEmpty()) {
       IOD4DevelopmentArtifactScope as = (IOD4DevelopmentArtifactScope) gs.getSubScopes().getFirst();
       
