@@ -30,6 +30,7 @@ import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.regex.Pattern;
 
 /**
  * Tool for generating PlantUML diagrams from Object Diagram (OD) models.
@@ -45,7 +46,14 @@ public class ODPlantUMLTool {
       "0x0D012: Unsupported output format '%s' for -pp.";
   public static final String ERROR_GENERATE_IMAGE = "0x0D010: Error generating diagram image: %s";
   public static final String ERROR_INVALID_PLANTUML = "0x0D033: Generated PlantUML is invalid: %s";
+  public static final String ERROR_ELK_UNSUPPORTED =
+      "0x0D035: The PlantUML layout engine ELK ('!pragma layout elk') is not supported."
+          + " Remove the pragma or use '!pragma layout smetana' instead.";
   public static final String SUCCESS_IMAGE_GENERATED = "Diagram image generated and saved as: %s";
+  
+  private static final Pattern ELK_PRAGMA =
+      Pattern.compile("^\\s*!pragma\\s+layout\\s+elk\\b",
+          Pattern.CASE_INSENSITIVE | Pattern.MULTILINE);
   
   /**
    * Processes CLI arguments and executes parsing, symbol table creation and PlantUML image
@@ -245,6 +253,12 @@ public class ODPlantUMLTool {
    * @param fileFormat target image format (e.g. PNG)
    */
   public void generateImage(String plantUMLSource, String destinationPath, FileFormat fileFormat) {
+    // ELK is not part of the used PlantUML variant: PlantUML would render an image of its crash
+    if (ELK_PRAGMA.matcher(plantUMLSource).find()) {
+      Log.error(ERROR_ELK_UNSUPPORTED);
+      return;
+    }
+
     // PlantUML renders an image showing the error for invalid sources, which must not be saved
     SyntaxResult syntax = SyntaxChecker.checkSyntax(plantUMLSource);
     if (syntax.isError()) {
