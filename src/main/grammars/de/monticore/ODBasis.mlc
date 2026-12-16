@@ -35,6 +35,7 @@ mlc ODBasis {
     include "$mp/de/monticore/parser/**";
     include "$mp/de/monticore/prettyprint/**";
     include "$mp/de/monticore/symboltable/**";
+    include "$mp/de/monticore/types3/**";
     include "$mp/de/monticore/utils/**";
     include "$mp/de/monticore/visitor/**";
     include "$mp/de/se_rwth/commons/**";
