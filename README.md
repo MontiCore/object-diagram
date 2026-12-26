@@ -39,7 +39,7 @@ extensions), detailed technical documentation is available at
 
 OD4Development provides a complete toolchain for working with object diagrams:
 
-- **Model validation**: Constraint-on-Context (CoCo) checks verify model
+- **Model validation**: Context Conditions (CoCos) verify model
   consistency and correctness beyond syntax—catching logical issues before
   downstream processing.
 - **Model normalization**: Pretty printing reformats ODs into a canonical style,
